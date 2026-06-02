@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/nuestras-obras', label: 'Nuestras obras' },
   { href: '/tienda', label: 'Tienda' },
   { href: '/catalogo', label: 'Catálogo' },
+  { href: '/arquitectos', label: 'Arquitectos' },
   { href: '/contacto', label: 'Contacto' }
 ];
 
@@ -88,7 +89,7 @@ export function ProfessionalHeader() {
           </span>
         </div>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
           {navLinks.map(({ href, label }) => {
             const active = isActiveLink(href);
 
@@ -99,7 +100,7 @@ export function ProfessionalHeader() {
                 href={href}
                 variant="ghost"
                 aria-current={active ? 'page' : undefined}
-                className={`site-nav-link-desktop pb-[3px] !px-3 !py-2 text-[13px] font-normal transition-all duration-200 ${
+                className={`site-nav-link-desktop pb-[3px] !px-2 !py-2 text-[12px] font-normal transition-all duration-200 lg:!px-3 lg:text-[13px] ${
                   active ? 'liquid-glass liquid-glass--active text-[var(--bmr-ink)]' : 'text-[var(--bmr-ink)] hover:opacity-80'
                 }`}
               >
