@@ -132,7 +132,7 @@ export function PartnerSignupForm() {
   };
 
   return (
-    <section id="alta-partner" className="rounded-[2rem] border border-[#E5DCC4] bg-[#FFFDF8] p-6 shadow-[0_24px_60px_rgba(20,34,61,0.08)] md:p-8">
+    <section id="alta-partner" data-architects-glass className="bmr-architects-glass rounded-[2rem] p-6 md:p-8">
       <div className="mb-8">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#B5651D]">Alta de partner</p>
         <h2 className="mt-3 font-editorial text-4xl font-semibold leading-none text-[#14223D] md:text-5xl">Registrá tu estudio</h2>
