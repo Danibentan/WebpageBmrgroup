@@ -86,12 +86,14 @@ function buildPartnerEmailHtml(payload: ValidPartnerPayload, createdAt: Date) {
 
 async function sendPartnerEmail(payload: ValidPartnerPayload) {
   const apiKey = process.env.RESEND_API_KEY;
+  // Reutiliza el remitente verificado que ya usan las notificaciones del sitio/tienda.
+  // TODO: Verificar el dominio en Resend antes de configurar CONTACT_FROM_EMAIL en producción.
   const from = process.env.CONTACT_FROM_EMAIL;
-  // TODO: Definir BMR_NOTIF_EMAIL en Vercel si la casilla de partners debe ser distinta a CONTACT_TO_EMAIL.
+  // TODO: Configurar BMR_NOTIF_EMAIL=panamericanglass@gmail.com en Vercel.
   const to = process.env.BMR_NOTIF_EMAIL || process.env.CONTACT_TO_EMAIL;
 
   if (!apiKey || !from || !to) {
-    throw new Error('Missing Resend configuration');
+    throw new Error('Missing Resend configuration: RESEND_API_KEY / CONTACT_FROM_EMAIL / BMR_NOTIF_EMAIL');
   }
 
   const createdAt = new Date();
@@ -111,7 +113,8 @@ async function sendPartnerEmail(payload: ValidPartnerPayload) {
   });
 
   if (!response.ok) {
-    throw new Error(`Resend returned ${response.status}`);
+    const errorText = await response.text();
+    throw new Error(`Resend partner error ${response.status}: ${errorText}`);
   }
 }
 
