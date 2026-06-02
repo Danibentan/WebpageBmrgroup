@@ -239,16 +239,23 @@ export function HomePageClient() {
             <p data-gsap-child className="text-xs uppercase tracking-[0.3em] text-[var(--bmr-terracota)]">Canal exclusivo corporativos,Arquitectos,Constructoras.</p>
             <h3 data-gsap-child data-gsap-title className="mt-4 max-w-[14ch] text-4xl font-semibold leading-[1.02] text-[var(--bmr-slate)] md:text-6xl">Iniciemos tu próximo caso de referencia.</h3>
           </div>
-          <button
-            type="button"
-            data-gsap-child
-            onClick={() => setIsContactModalOpen(true)}
-            onMouseMove={handleLiquidMouseMove}
-            className="bmr-liquid-contact mt-6 md:mt-0"
-          >
-            <span className="bmr-liquid-contact__sheen" aria-hidden="true" />
-            <span className="bmr-liquid-contact__label">CONTÁCTANOS</span>
-          </button>
+          <div data-gsap-child className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-0">
+            <Link
+              href="/arquitectos"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--bmr-gold)] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[var(--bmr-slate)] transition hover:bg-[var(--bmr-white)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--glass-border-active)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]"
+            >
+              Arquitectos
+            </Link>
+            <button
+              type="button"
+              onClick={() => setIsContactModalOpen(true)}
+              onMouseMove={handleLiquidMouseMove}
+              className="bmr-liquid-contact"
+            >
+              <span className="bmr-liquid-contact__sheen" aria-hidden="true" />
+              <span className="bmr-liquid-contact__label">CONTÁCTANOS</span>
+            </button>
+          </div>
         </div>
       </section>
 
