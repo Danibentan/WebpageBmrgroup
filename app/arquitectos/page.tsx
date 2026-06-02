@@ -33,7 +33,7 @@ export default function ArquitectosPage() {
     <>
       <ProfessionalHeader />
       <ArquitectosAnimations />
-      <main className="bmr-architects-page bg-[#F4EEDE] text-[#14223D]">
+      <main className="bmr-architects-page bg-transparent text-[#14223D]">
         <div className="bmr-architects-ambient" aria-hidden="true">
           <span data-architects-blob className="bmr-architects-blob bmr-architects-blob--gold" />
           <span data-architects-blob className="bmr-architects-blob bmr-architects-blob--terracotta" />
