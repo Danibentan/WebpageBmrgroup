@@ -443,3 +443,176 @@ h3,
     transform: none;
   }
 }
+
+/* Programa de Arquitectos — liquid glass BMR */
+.bmr-architects-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.bmr-architects-ambient {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bmr-architects-page > section {
+  position: relative;
+  z-index: 1;
+}
+
+.bmr-architects-blob {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  opacity: 0.28;
+  filter: blur(44px);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.bmr-architects-blob--gold {
+  top: 9rem;
+  right: min(8vw, 7rem);
+  width: clamp(13rem, 24vw, 26rem);
+  height: clamp(13rem, 24vw, 26rem);
+  background: #B8924A;
+}
+
+.bmr-architects-blob--terracotta {
+  top: 44rem;
+  left: -5rem;
+  width: clamp(12rem, 23vw, 24rem);
+  height: clamp(12rem, 23vw, 24rem);
+  background: #B5651D;
+  opacity: 0.18;
+}
+
+.bmr-architects-blob--navy {
+  right: -7rem;
+  bottom: 10rem;
+  width: clamp(14rem, 25vw, 28rem);
+  height: clamp(14rem, 25vw, 28rem);
+  background: #14223D;
+  opacity: 0.11;
+}
+
+.bmr-architects-glass {
+  --architects-glass-x: 50%;
+  --architects-glass-y: 0%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 253, 248, 0.62);
+  background: rgba(255, 253, 248, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 18px 45px rgba(20, 34, 61, 0.08);
+  color: #14223D;
+  transform: translate3d(0, 0, 0);
+}
+
+.bmr-architects-glass::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--architects-glass-x) var(--architects-glass-y), rgba(255, 255, 255, 0.42), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0) 34%);
+  opacity: 0.72;
+  transition: opacity 220ms ease;
+}
+
+.bmr-architects-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bmr-architects-glass--navy {
+  border-color: rgba(244, 238, 222, 0.22);
+  background: rgba(20, 34, 61, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 238, 222, 0.18),
+    0 24px 70px rgba(20, 34, 61, 0.18);
+  color: #F4EEDE;
+}
+
+.bmr-architects-glass--navy::before {
+  background:
+    radial-gradient(circle at var(--architects-glass-x) var(--architects-glass-y), rgba(244, 238, 222, 0.16), transparent 34%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.14), rgba(255, 253, 248, 0) 36%);
+  opacity: 1;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bmr-architects-glass {
+    background: rgba(255, 253, 248, 0.68);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+  }
+
+  .bmr-architects-glass--navy {
+    background: rgba(20, 34, 61, 0.78);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bmr-architects-glass {
+    background: #FFFDF8;
+  }
+
+  .bmr-architects-glass--navy {
+    background: #14223D;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bmr-architects-step-card {
+    transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  }
+
+  .bmr-architects-step-card:hover {
+    border-color: rgba(184, 146, 74, 0.44);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.72),
+      0 24px 58px rgba(20, 34, 61, 0.12);
+    transform: translate3d(0, -4px, 0) scale(1.012);
+  }
+}
+
+@media (max-width: 767px) {
+  .bmr-architects-blob {
+    opacity: 0.16;
+    filter: blur(32px);
+  }
+
+  .bmr-architects-blob--navy {
+    display: none;
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .bmr-architects-glass {
+      background: rgba(255, 253, 248, 0.84);
+      -webkit-backdrop-filter: blur(8px) saturate(110%);
+      backdrop-filter: blur(8px) saturate(110%);
+    }
+
+    .bmr-architects-glass--navy {
+      background: rgba(20, 34, 61, 0.9);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmr-architects-blob,
+  .bmr-architects-step-card {
+    transition: none;
+    transform: none;
+    will-change: auto;
+  }
+}
