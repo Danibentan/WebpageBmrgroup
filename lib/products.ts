@@ -41,6 +41,58 @@ export const products: Product[] = [
     ]
   },
   {
+    id: '9',
+    slug: 'puerta-rebatible-a40',
+    name: 'Puerta Rebatible A40',
+    category: 'puertas',
+    material: 'aluminio',
+    description: 'Aluminio · DVH',
+    longDescription:
+      'Puerta rebatible de aluminio línea A40 con doble vidriado hermético (DVH), pensada para obras residenciales y comerciales que buscan terminaciones premium, buena prestación térmica y acústica, y una resolución prolija lista para coordinar con el equipo de BMR Group.',
+    imagenPortada: '/productos/puerta-rebatible-a40-portada.webp',
+    imagenes: [
+      '/productos/puerta-rebatible-a40-portada.webp',
+      '/productos/puerta-rebatible-a40-1.webp',
+      '/productos/puerta-rebatible-a40-2.webp'
+    ],
+    imagenAlt: 'Puerta Rebatible A40 de aluminio con DVH',
+    medidas: [
+      { id: '850x2100', label: '0,85 × 2,10 m', precio: 1980794 },
+      { id: 'a-medida', label: 'A medida', precio: null, esPersonalizada: true }
+    ],
+    opcionales: [
+      { id: 'tapajuntas', nombre: 'Tapa Juntas', precio: 20000 },
+      { id: 'premarco', nombre: 'Premarco', precio: 47000 }
+    ],
+    incluye: [
+      'Perfilería de aluminio línea A40',
+      'Doble vidriado hermético (DVH)',
+      'Herrajes y sistema de cierre de fábrica',
+      'Burletes de sellado perimetral',
+      'Asesoramiento técnico de medición e instalación'
+      // TODO: si BMR ofrece garantía, agregar el ítem con su plazo real.
+    ],
+    especificaciones: [
+      { label: 'Material', value: 'Aluminio' },
+      { label: 'Vidrio', value: 'DVH (doble vidriado hermético)' },
+      { label: 'Apertura', value: 'Rebatible — mano izquierda / derecha (configurable)' },
+      { label: 'Medida estándar', value: '0,85 × 2,10 m' }
+      // TODO confirmar antes de publicar como definitivo: Sistema / línea: A40.
+      // TODO confirmar antes de publicar como definitivo: Aislación: térmica y acústica.
+      // TODO confirmar/definir antes de publicar como definitivo: Terminación: anodizado o pintado RAL.
+      // TODO confirmar antes de publicar como definitivo: Tipo: puerta rebatible de una hoja.
+    ],
+    priceFrom: 1980794,
+    priceUnit: 'unidad',
+    disponibleParaCompra: true,
+    image: '/products/bmr-product-placeholder.svg',
+    featured: true,
+    variants: [
+      { id: '850x2100', label: '0,85 × 2,10 m', type: 'standard', dimensions: { width: 85, height: 210, unit: 'cm' } },
+      { id: 'a-medida', label: 'A medida', type: 'custom' }
+    ]
+  },
+  {
     id: '2',
     slug: 'puerta-pivot',
     name: 'Puerta Pivot',

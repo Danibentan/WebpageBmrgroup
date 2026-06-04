@@ -1,5 +1,5 @@
 import { products } from '@/lib/products';
-import type { Product, ProductCategory, ProductMaterial } from '@/types/product';
+import type { Product, ProductCategory, ProductMaterial, ProductSpec } from '@/types/product';
 
 export type ProductMeasure = {
   id: string;
@@ -13,11 +13,6 @@ export type ProductOption = {
   id: string;
   nombre: string;
   precio: number | null;
-};
-
-export type ProductSpec = {
-  label: string;
-  value: string;
 };
 
 export type ProductDetail = {
@@ -88,6 +83,8 @@ function buildDefaultOptions(product: Product): ProductOption[] {
 }
 
 function buildDefaultIncludes(product: Product): string[] {
+  if (product.incluye) return product.incluye;
+
   // TODO ajustar a CMS: reemplazar por el alcance real de entrega/configuración del producto.
   return [
     'Asesoramiento técnico previo a la compra',
@@ -99,6 +96,8 @@ function buildDefaultIncludes(product: Product): string[] {
 }
 
 function buildDefaultSpecs(product: Product): ProductSpec[] {
+  if (product.especificaciones) return product.especificaciones;
+
   // TODO ajustar a CMS: reemplazar por fichas técnicas específicas de cada línea.
   return [
     { label: 'Categoría', value: categoryLabels[product.category] },

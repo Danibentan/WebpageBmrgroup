@@ -22,6 +22,11 @@ export type ProductOption = {
   precio: number | null;
 };
 
+export type ProductSpec = {
+  label: string;
+  value: string;
+};
+
 export interface Product {
   id: string;
   slug: string;
@@ -35,6 +40,8 @@ export interface Product {
   imagenAlt: string;
   medidas?: ProductMeasure[];
   opcionales?: ProductOption[];
+  incluye?: string[];
+  especificaciones?: ProductSpec[];
   priceFrom: number | null;
   priceUnit: 'm2' | 'unidad' | 'consultar';
   disponibleParaCompra: boolean;

@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { Maximize2, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type KeyboardEvent, type TouchEvent } from 'react';
 
 type ProductGalleryProps = {
@@ -16,11 +17,29 @@ export function ProductGallery({ images, alt, isNew = false }: ProductGalleryPro
   const [activeIndex, setActiveIndex] = useState(0);
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   useEffect(() => {
     setActiveIndex(0);
     setFailedImages([]);
+    setIsLightboxOpen(false);
   }, [galleryImages]);
+
+  useEffect(() => {
+    if (!isLightboxOpen) return undefined;
+
+    const handleEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') setIsLightboxOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [isLightboxOpen]);
 
   const availableImages = galleryImages.filter((image) => !failedImages.includes(image));
   const canNavigate = availableImages.length > 1;
@@ -102,7 +121,7 @@ export function ProductGallery({ images, alt, isNew = false }: ProductGalleryPro
             fill
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover opacity-100 transition-opacity duration-300"
+            className="object-contain p-2 opacity-100 transition-opacity duration-300 md:p-3"
             onError={() => handleImageError(displayedImage)}
           />
         ) : (
@@ -110,6 +129,17 @@ export function ProductGallery({ images, alt, isNew = false }: ProductGalleryPro
             <p className="font-editorial text-3xl text-[#F4EEDE]">Próximamente</p>
           </div>
         )}
+
+        {displayedImage ? (
+          <button
+            type="button"
+            onClick={() => setIsLightboxOpen(true)}
+            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#F4EEDE]/25 bg-[#14223D]/85 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F4EEDE] shadow-lg shadow-black/20 backdrop-blur transition hover:bg-[#1d3158] focus:outline-none focus:ring-2 focus:ring-[#B8924A] focus:ring-offset-2 focus:ring-offset-[#14223D]"
+          >
+            <Maximize2 size={15} aria-hidden="true" />
+            Ver completa
+          </button>
+        ) : null}
 
         {isNew ? (
           <span className="absolute left-4 top-4 rounded-full border border-[#14223D]/10 bg-[#F4EEDE]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#14223D] backdrop-blur">
@@ -160,13 +190,42 @@ export function ProductGallery({ images, alt, isNew = false }: ProductGalleryPro
                   alt={`${alt} — miniatura ${index + 1}`}
                   fill
                   sizes="80px"
-                  className="object-cover"
+                  className="object-contain bg-[#14223D]"
                   loading="lazy"
                   onError={() => handleImageError(image)}
                 />
               </button>
             );
           })}
+        </div>
+      ) : null}
+
+      {isLightboxOpen && displayedImage ? (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#07101f]/95 p-4 backdrop-blur-sm md:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Imagen completa de ${alt}`}
+        >
+          <button
+            type="button"
+            onClick={() => setIsLightboxOpen(false)}
+            className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F4EEDE]/25 bg-[#14223D]/80 text-[#F4EEDE] transition hover:bg-[#1d3158] focus:outline-none focus:ring-2 focus:ring-[#B8924A] focus:ring-offset-2 focus:ring-offset-[#07101f]"
+            aria-label="Cerrar imagen completa"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+
+          <div className="relative h-full max-h-[88vh] w-full max-w-6xl overflow-hidden rounded-2xl bg-[#14223D] shadow-2xl shadow-black/40">
+            <Image
+              src={displayedImage}
+              alt={`${alt} — imagen completa`}
+              fill
+              sizes="100vw"
+              className="object-contain p-3 md:p-6"
+              onError={() => handleImageError(displayedImage)}
+            />
+          </div>
         </div>
       ) : null}
     </section>
