@@ -49,8 +49,12 @@ export const products: Product[] = [
     description: 'Aluminio · DVH',
     longDescription:
       'Puerta rebatible de aluminio línea A40 con doble vidriado hermético (DVH), pensada para obras residenciales y comerciales que buscan terminaciones premium, buena prestación térmica y acústica, y una resolución prolija lista para coordinar con el equipo de BMR Group.',
-    // TODO cargar fotos en /public/productos/ con la convención por slug: puerta-rebatible-a40-portada.webp, puerta-rebatible-a40-1.webp, etc. Mientras no haya fotos, la UI conserva el placeholder navy.
-    imagenes: [],
+    imagenPortada: '/productos/puerta-rebatible-a40-portada.webp',
+    imagenes: [
+      '/productos/puerta-rebatible-a40-portada.webp',
+      '/productos/puerta-rebatible-a40-1.webp',
+      '/productos/puerta-rebatible-a40-2.webp'
+    ],
     imagenAlt: 'Puerta Rebatible A40 de aluminio con DVH',
     medidas: [
       { id: '850x2100', label: '0,85 × 2,10 m', precio: 1980794 },
